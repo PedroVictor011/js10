@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Organizador de Tarefas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 8px;
+      margin: 5px 0;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 5px;
+    }
+    .concluida {
+      text-decoration: line-through;
+      color: gray;
+    }
+    button {
+      margin-left: 10px;
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <h1>Organizador de Tarefas</h1>
+  
+  <input type="text" id="tarefaInput" placeholder="Digite uma tarefa">
+  <button id="adicionarBtn">Adicionar Tarefa</button>
+  
+  <ul id="listaTarefas"></ul>
+
+  <script>
+   
+    const input = document.getElementById("tarefaInput");
+    const btnAdicionar = document.getElementById("adicionarBtn");
+    const lista = document.getElementById("listaTarefas");
+
+   
+    function adicionarTarefa() {
+      const textoTarefa = input.value.trim();
+      if (textoTarefa === "") {
+        alert("Digite uma tarefa!");
+        return;
+      }
+
+      
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      const btnRemover = document.createElement("button");
+
+     
+      span.textContent = textoTarefa;
+      btnRemover.textContent = "Remover";
+
+      
+      span.addEventListener("click", function() {
+        span.classList.toggle("concluida");
+      });
+
+     
+      btnRemover.addEventListener("click", function() {
+        lista.removeChild(li);
+      });
+
+      
+      li.appendChild(span);
+      li.appendChild(btnRemover);
+      lista.appendChild(li);
+
+      
+      input.value = "";
+    }
+
+   
+    btnAdicionar.addEventListener("click", adicionarTarefa);
+
+    
+    input.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        adicionarTarefa();
+      }
+    });
+  </script>
+</body>
+</html>
